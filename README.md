@@ -48,7 +48,7 @@ Vormessung = eine erste, schnelle Messung vor dem Bau der Demo, mit dem Zufallsg
 
 Container $i$ hat die Lebenszeit $T_i$ und den Behandlungsbeginn $S_i$ (die Behandlung wirkt nur, wenn $S_i < T_i$). Die Rate ist $h_0(t)$ bis $S_i$ und $h_0(t)\,e^{\beta}$ danach; $h_0$ gehört zur Lognormalverteilung (Median 4 Tage,
 σ = 0,9), $S_i$ ist exponentialverteilt (Mittel einstellbar, Voreinstellung 4 Tage), unabhängig von der Lebenszeit ohne Behandlung (bei β ≠ 0 hängt die beobachtete Lebenszeit über die Wirkung von $S_i$ ab). Der Erzeuger zieht $E_i \sim \mathrm{Exp}(1)$ und setzt $H_0(T_i) = E_i$ für $E_i < H_0(S_i)$, sonst
-$H_0(T_i) = H_0(S_i) + (E_i - H_0(S_i))\,e^{-\beta}$; die Umkehrung von $H_0$ braucht die Umkehrfunktion der Normalverteilung (selbst geschrieben, gegen scipy nur in den Tests geprüft). Drei Auswertungen, jeweils eine Cox-Regression (Breslow)
+$H_0(T_i) = H_0(S_i) + (E_i - H_0(S_i))\,e^{-\beta}$; die Umkehrung von $H_0$ braucht die Umkehrfunktion der Normalverteilung (ohne Fremdpaket geschrieben, gegen scipy nur in den Tests geprüft). Drei Auswertungen, jeweils eine Cox-Regression (Breslow)
 mit einem 0/1-Merkmal „behandelt“ und alle Ausfälle beobachtet:
 
 - **naiv:** eine Zeile $(0, T_i]$ je Container, Status $\mathbf 1[S_i < T_i]$ für die ganze Zeit;
